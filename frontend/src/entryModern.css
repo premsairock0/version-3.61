@@ -1,0 +1,147 @@
+/* ==========================================================
+   entryModern.css  (import LAST in main.jsx)
+   Poppins font + calm, muted palette + glass card +
+   underline inputs + custom dropdown + modern buttons.
+   Everything after section 1 is scoped to the Create / Join
+   screens only (.app-shell:has(.entry)).
+   ========================================================== */
+
+/* ---------- 1. Font: Poppins (files already in /public/fonts) ---------- */
+@font-face{font-family:'Poppins';src:url('/fonts/Poppins-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url('/fonts/Poppins-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Poppins';src:url('/fonts/Poppins-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+:root{font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif}
+
+/* ---------- 2. Muted palette (no neon) ---------- */
+.app-shell:has(.entry){
+  --accent:#8c84bd;          /* muted lavender-slate */
+  --accent-soft:#aaa3d1;
+  --line:rgba(255,255,255,.16);
+  --ink:#f2f0f8;
+  --ink-soft:#a6a2b8;
+  --ink-dim:#77738a;
+}
+.app-shell:has(.entry) .topbar{border-bottom:0}
+.app-shell:has(.entry) footer{display:none}
+.app-shell:has(.entry) .connection.connected{display:none} /* "CONNECTED" hidden; OFFLINE still shows */
+
+/* logo: quiet frosted tile, monochrome */
+.app-shell:has(.entry) .logo{
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+  color:var(--ink);border:1px solid rgba(255,255,255,.16);border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 20px -10px rgba(0,0,0,.8);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+.app-shell:has(.entry) .eyebrow{color:var(--accent-soft);letter-spacing:.2em;font-weight:600}
+.app-shell:has(.entry) .entry-teams h2,
+.app-shell:has(.entry) .entry-form h2{font-weight:600;letter-spacing:-.025em;line-height:1.12;font-size:clamp(28px,3vw,36px)}
+
+/* ---------- 3. The right-hand glass card ---------- */
+.border-glow-card.entry-glow{
+  width:100%;min-width:0;align-self:center;
+  border-color:rgba(255,255,255,.08);
+  background-image:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 36%,rgba(255,255,255,0) 68%);
+  box-shadow:0 40px 100px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(26px) saturate(135%);backdrop-filter:blur(26px) saturate(135%)}
+/* hover light: a crisp ring on the border only (no tint over the form), so the card can stay see-through */
+.border-glow-card.entry-glow::before{
+  border-width:1.5px;
+  mask-image:
+    conic-gradient(from var(--cursor-angle) at center,
+      black calc(var(--cone-spread) * 1%),
+      transparent calc((var(--cone-spread) + 15) * 1%),
+      transparent calc((100 - var(--cone-spread) - 15) * 1%),
+      black calc((100 - var(--cone-spread)) * 1%)),
+    linear-gradient(#000 0 0),
+    linear-gradient(#000 0 0);
+  mask-clip:border-box,padding-box,border-box;
+  mask-composite:intersect,exclude}
+.border-glow-card.entry-glow::after{filter:opacity(.5)}
+.entry-glow .border-glow-inner{overflow:visible} /* lets the dropdown float outside the card */
+.app-shell:not(.immersive-arena) .entry-glow .entry-form{
+  padding:clamp(30px,3.6vw,52px);border:0;border-radius:0;background:transparent;box-shadow:none;width:100%}
+
+.entry-form .back{display:inline-flex;align-items:center;gap:6px;width:auto;padding:8px 14px 8px 10px;margin:0 0 26px -10px;
+  border:1px solid transparent;border-radius:999px;color:var(--ink-soft);font-size:13px;font-weight:500;background:transparent}
+.entry-form .back:hover:not(:disabled){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff;transform:none}
+
+/* ---------- 4. Labels + underline-only inputs ---------- */
+.entry-form form label,.entry-form form .field{display:grid;margin:22px 0;gap:2px;color:var(--ink-soft);font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase}
+.entry-form form input{
+  min-height:46px;padding:10px 2px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  background:transparent;color:var(--ink);font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;
+  transition:border-color .2s ease,box-shadow .2s ease}
+.entry-form form input::placeholder{color:rgba(255,255,255,.28);font-weight:400}
+.entry-form form input:hover{border-bottom-color:rgba(255,255,255,.4)}
+.entry-form form input:focus{outline:none;border-bottom-color:var(--accent-soft);box-shadow:0 1px 0 0 var(--accent-soft)}
+.entry-form form input[maxlength="6"]{letter-spacing:.32em;text-transform:uppercase;font-weight:600}
+.entry-form form input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 40px #15121f inset;caret-color:#fff}
+
+/* ---------- 5. Custom dropdown (GlassSelect) ---------- */
+.gs{position:relative}
+.entry-form .gs-trigger{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;
+  padding:10px 2px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;
+  color:var(--ink);text-align:left;font-size:16px;font-weight:500;letter-spacing:0;text-transform:none;cursor:pointer;
+  transition:border-color .2s ease,box-shadow .2s ease}
+.entry-form .gs-trigger:hover:not(:disabled){background:transparent;border-bottom-color:rgba(255,255,255,.4);transform:none}
+.entry-form .gs-trigger:focus-visible,.gs.open .gs-trigger{outline:none;border-bottom-color:var(--accent-soft);box-shadow:0 1px 0 0 var(--accent-soft)}
+.gs-value b{font-weight:500}
+.gs-value em{font-style:normal;color:var(--ink-dim);font-weight:400;margin-left:8px;font-size:14px}
+.gs-chevron{width:16px;height:16px;flex:none;color:var(--ink-soft);transition:transform .22s ease,color .2s ease}
+.gs.open .gs-chevron{transform:rotate(180deg);color:var(--ink)}
+
+.gs-list{
+  position:absolute;z-index:40;top:calc(100% + 10px);left:-10px;right:-10px;margin:0;padding:6px;list-style:none;
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  background:linear-gradient(180deg,rgba(32,28,46,.985),rgba(20,17,31,.985));
+  -webkit-backdrop-filter:blur(24px) saturate(140%);backdrop-filter:blur(24px) saturate(140%);
+  box-shadow:0 26px 60px -16px rgba(0,0,0,.9),0 2px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07);
+  transform-origin:top center;animation:gsIn .16s ease-out}
+@keyframes gsIn{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.gs-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:11px;cursor:pointer;color:var(--ink-soft);text-transform:none;letter-spacing:0;
+  transition:background .12s ease}
+.gs-opt+.gs-opt{margin-top:2px}
+.gs-txt b{display:block;font-size:15px;font-weight:500;color:var(--ink)}
+.gs-txt small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--ink-dim)}
+.gs-opt.active{background:rgba(255,255,255,.06)}
+.gs-opt[aria-selected="true"]{background:rgba(140,132,189,.16)}
+.gs-opt[aria-selected="true"] .gs-txt b{color:#fff}
+.gs-tick{width:18px;height:18px;margin-left:auto;flex:none;color:var(--accent-soft);opacity:0;transform:scale(.8);transition:opacity .15s,transform .15s}
+.gs-opt[aria-selected="true"] .gs-tick{opacity:1;transform:none}
+
+/* ---------- 6. Buttons ---------- */
+.app-shell:has(.entry) .entry-form .primary{
+  min-height:52px;margin-top:10px;padding:14px 26px;border:1px solid rgba(255,255,255,.14);border-radius:14px;
+  background:linear-gradient(180deg,#6b6099,#53497f);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;
+  box-shadow:0 12px 26px -14px rgba(76,64,140,.8),inset 0 1px 0 rgba(255,255,255,.16);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,opacity .18s ease}
+.app-shell:has(.entry) .entry-form .primary:hover:not(:disabled){
+  background:linear-gradient(180deg,#7a6eac,#5d5390);transform:translateY(-2px);
+  box-shadow:0 18px 32px -14px rgba(76,64,140,.9),inset 0 1px 0 rgba(255,255,255,.2)}
+.app-shell:has(.entry) .entry-form .primary:active:not(:disabled){transform:translateY(0)}
+.app-shell:has(.entry) .entry-form .primary:disabled{opacity:.4;box-shadow:none;filter:saturate(.6)}
+
+.entry-form .switch-form{color:var(--ink-soft);font-size:13px;margin-top:18px}
+.entry-form .switch-form button{width:auto;padding:2px 4px;margin-left:2px;border:0;border-radius:6px;background:transparent;color:var(--accent-soft);font-weight:600}
+.entry-form .switch-form button:hover:not(:disabled){background:transparent;color:#fff;text-decoration:underline;text-underline-offset:4px;transform:none}
+.entry-form .clear-session{width:auto;padding:4px 0;margin-top:10px;border:0;background:transparent;color:var(--ink-dim);font-size:12px}
+.entry-form .clear-session:hover:not(:disabled){background:transparent;color:var(--ink-soft);transform:none}
+
+/* ---------- 7. Finishing touches ---------- */
+/* gentle entrance (backwards fill so the glow card keeps its own transform afterwards) */
+@keyframes enterUp{from{opacity:0;transform:translateY(14px)}}
+.app-shell:has(.entry) .entry-teams{animation:enterUp .6s cubic-bezier(.2,.7,.2,1) backwards}
+.app-shell:has(.entry) .border-glow-card.entry-glow{animation:enterUp .6s .08s cubic-bezier(.2,.7,.2,1) backwards}
+/* label lights up while its field is focused / dropdown is open */
+.entry-form form label,.entry-form form .field{transition:color .2s ease}
+.entry-form form label:focus-within,.entry-form form .field:focus-within{color:var(--accent-soft)}
+/* arrow on the main button */
+.app-shell:has(.entry) .entry-form .primary::after{content:"→";display:inline-block;margin-left:10px;transition:transform .2s ease}
+.app-shell:has(.entry) .entry-form .primary:hover:not(:disabled)::after{transform:translateX(4px)}
+
+/* mobile: card first, tighter padding */
+@media(max-width:740px){
+  .entry-glow{grid-row:1}
+  .app-shell:not(.immersive-arena) .entry-glow .entry-form{padding:26px 22px}
+}

@@ -1,0 +1,161 @@
+/* v3.5: both columns get real width, balanced full-card padding and no clipping. */
+.app-shell:has(.entry){width:100%;max-width:1440px}
+.entry{
+ width:min(100%,1150px);max-width:none;min-height:0;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+ gap:clamp(28px,5vw,76px);align-items:center;margin:0 auto;padding:clamp(24px,5vh,54px) 0;
+}
+.entry-teams,.entry-form{min-width:0;width:100%;max-width:none}
+.app-shell:not(.immersive-arena) .entry-form{
+ padding:clamp(24px,3.2vw,44px);
+ border:1px solid #485362;border-radius:16px;
+ background:#1c2635;box-shadow:0 16px 44px #0002;
+ overflow:visible;align-self:center;
+}
+.entry-form form,.entry-form label,.entry-form form input,.entry-form form select,.entry-form form button{width:100%;max-width:none;min-width:0}
+.entry-form input,.entry-form select{display:block;box-sizing:border-box;min-height:46px;}
+.entry-form .wide{min-height:46px}
+.entry-form .switch-form{line-height:1.6}
+.entry-teams .entry-team>div{min-width:0}
+.entry-team b{overflow-wrap:anywhere}
+@media(max-width:900px){.entry{gap:24px}.app-shell:not(.immersive-arena) .entry-form{padding:24px}}
+@media(max-width:740px){.entry{grid-template-columns:minmax(0,1fr);gap:24px;padding:18px 0}.app-shell:not(.immersive-arena) .entry-form{grid-row:1;padding:22px;border-radius:12px}.entry-teams{padding:0 4px}}
+
+/* Create / Join screens: pure black stage with the GhostFibers animation behind the content. */
+body:has(.entry-bg){background:#000}
+.app-shell:has(.entry-bg){position:relative;isolation:isolate}
+.entry-bg{position:fixed;inset:0;z-index:-1;background:#000;pointer-events:none}
+.entry-bg .ghost-fibers-container{position:absolute;inset:0}
+
+/* Team selection (lobby), break, nomination, squads, history and final screens:
+   same GhostFibers background and dark, transparent glass as the Create / Join screens.
+   The live auction arena (.immersive-arena) is intentionally left untouched. */
+.app-shell:not(.immersive-arena) .panel,
+.app-shell:not(.immersive-arena) .team-card,
+.app-shell:not(.immersive-arena) .compact-teams{
+ background:rgba(12,10,22,.26);
+ background-image:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.012) 36%,rgba(255,255,255,0) 68%);
+ border:1px solid rgba(255,255,255,.08);
+ box-shadow:0 40px 100px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.09);
+ -webkit-backdrop-filter:blur(26px) saturate(135%);backdrop-filter:blur(26px) saturate(135%);
+}
+.app-shell:not(.immersive-arena) .franchise:not(.chosen){
+ background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.app-shell:not(.immersive-arena) .franchise:not(.chosen):hover:not(:disabled){background:rgba(255,255,255,.09)}
+.app-shell:not(.immersive-arena) .franchise.chosen{
+ background:color-mix(in srgb,var(--team) 26%,rgba(12,10,22,.4));
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+/* the top bar / room bar sit directly on the background, so keep them see-through */
+.app-shell:has(.entry-bg) .topbar,.app-shell:has(.entry-bg) .room-bar{background:transparent}
+.app-shell:has(.entry-bg) .room-management{background:rgba(12,10,22,.26)}
+
+/* Gold accent (same shade as the "SET … COMPLETE" label on the break page) for Create / Join.
+   Kept to a few touches: small labels, focus lines, links and the main button. */
+.app-shell:has(.entry):has(.entry-bg){--accent-soft:#d2bc99}
+.app-shell:has(.entry):has(.entry-bg) .entry-form .primary{
+ background:linear-gradient(180deg,#f5e6c9,#e3cfa4);color:#182438;border-color:rgba(255,240,214,.5);
+ box-shadow:0 12px 26px -14px rgba(210,188,153,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.app-shell:has(.entry):has(.entry-bg) .entry-form .primary:hover:not(:disabled){
+ background:linear-gradient(180deg,#fff0d6,#ebd8ae);
+ box-shadow:0 18px 32px -14px rgba(210,188,153,.65),inset 0 1px 0 rgba(255,255,255,.6)}
+
+
+/* =====================================================================
+   LOBBY POLISH — same layout as before, only finer finish:
+   glass depth, gold labels, team-colour glow, refined pills and buttons.
+   ===================================================================== */
+.app-shell:has(.lobby){--gold:#d2bc99}
+.app-shell:has(.lobby) .room-bar .eyebrow,
+.app-shell:not(.immersive-arena) .lobby .panel .eyebrow{color:var(--gold);letter-spacing:.2em;font-weight:600}
+.app-shell:not(.immersive-arena) .lobby .panel h2 .muted{color:var(--gold)}
+
+/* panels: deeper glass with a fine top highlight */
+.app-shell:not(.immersive-arena) .lobby .panel{
+ border-radius:20px;border:1px solid rgba(255,255,255,.09);
+ box-shadow:0 40px 90px -45px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.10)}
+
+/* room bar buttons: frosted pills */
+.app-shell:has(.lobby) .room-info button{
+ border-radius:999px;color:#f2f0f8;font-weight:600;letter-spacing:.02em;
+ background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+ border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+ -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.app-shell:has(.lobby) .room-info button:hover:not(:disabled){background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.07));border-color:rgba(255,255,255,.3)}
+
+/* franchise rows */
+.app-shell:not(.immersive-arena) .lobby .franchise{
+ position:relative;overflow:hidden;border-radius:14px;
+ border:1px solid rgba(255,255,255,.10);border-top-color:rgba(255,255,255,.15);
+ background:
+  linear-gradient(90deg,color-mix(in srgb,var(--team) 16%,transparent),transparent 55%),
+  linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.012)),
+  rgba(10,9,18,.45);
+ box-shadow:0 14px 30px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07);
+ transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s,background .3s,filter .3s}
+.lobby .franchise::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.10) 50%,transparent 62%);
+ transform:translateX(-120%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.app-shell:not(.immersive-arena) .lobby .franchise:hover:not(:disabled){
+ transform:translateY(-2px);border-color:color-mix(in srgb,var(--team) 55%,rgba(255,255,255,.35));
+ box-shadow:0 20px 38px -22px color-mix(in srgb,var(--team) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.lobby .franchise:hover:not(:disabled)::after{transform:translateX(120%)}
+.lobby .franchise:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+.lobby .franchise>b{color:#fff;font-weight:600;letter-spacing:-.01em}
+.lobby .franchise>strong{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.lobby .franchise>small{color:#b4b0c4}
+.lobby .franchise .team-mark{filter:drop-shadow(0 5px 9px rgba(0,0,0,.5))}
+
+/* selected */
+.app-shell:not(.immersive-arena) .lobby .franchise.chosen{
+ border:1px solid color-mix(in srgb,var(--team) 85%,#fff 15%);
+ background:
+  linear-gradient(90deg,color-mix(in srgb,var(--team) 38%,transparent),color-mix(in srgb,var(--team) 6%,transparent) 70%),
+  linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),
+  rgba(10,9,18,.5);
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--team) 55%,transparent),0 0 32px -8px color-mix(in srgb,var(--team) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.16)}
+.app-shell:not(.immersive-arena) .lobby .franchise.chosen:hover:not(:disabled){transform:translateY(-2px)}
+/* taken by someone else */
+.app-shell:not(.immersive-arena) .lobby .franchise:disabled{opacity:.55;filter:grayscale(.4);cursor:not-allowed}
+.app-shell:not(.immersive-arena) .lobby .franchise.chosen:disabled{opacity:1;filter:none}
+
+/* status pills */
+.app-shell:not(.immersive-arena) .lobby .franchise .ready-indicator{
+ display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 8px;
+ font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:10px;
+ border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#d5d1e2}
+.lobby .franchise .ready-indicator::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+.app-shell:not(.immersive-arena) .lobby .franchise .ready-indicator.not-ready{color:#ffb4ba;background:rgba(190,40,55,.18);border-color:rgba(255,120,130,.35)}
+.app-shell:not(.immersive-arena) .lobby .franchise .ready-indicator.ready{color:#a8f0c4;background:rgba(30,150,85,.2);border-color:rgba(100,230,160,.4)}
+.lobby .franchise .ready-indicator.ready::before{opacity:1;box-shadow:0 0 8px 1px currentColor}
+
+/* buttons */
+.app-shell:not(.immersive-arena) .lobby .bid-buttons button{
+ border-radius:14px;font-weight:600;letter-spacing:.03em;
+ transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,opacity .25s}
+.app-shell:not(.immersive-arena) .lobby .bid-buttons button:hover:not(:disabled){transform:translateY(-2px)}
+.app-shell:not(.immersive-arena) .lobby .ready-button.not-ready{
+ color:#ffe3e5;background:linear-gradient(180deg,rgba(210,50,68,.55),rgba(150,26,42,.55));border:1px solid rgba(255,120,130,.45);
+ box-shadow:0 14px 30px -18px rgba(220,50,70,.8),inset 0 1px 0 rgba(255,255,255,.18)}
+.app-shell:not(.immersive-arena) .lobby .ready-button.not-ready:hover:not(:disabled){background:linear-gradient(180deg,rgba(225,60,78,.7),rgba(165,30,48,.7))}
+.app-shell:not(.immersive-arena) .lobby .ready-button.ready{
+ color:#dcffe9;background:linear-gradient(180deg,rgba(40,170,100,.5),rgba(20,115,66,.5));border:1px solid rgba(100,230,160,.45);
+ box-shadow:0 14px 30px -18px rgba(40,200,120,.75),inset 0 1px 0 rgba(255,255,255,.18)}
+.app-shell:not(.immersive-arena) .lobby .ready-button.ready:hover:not(:disabled){background:linear-gradient(180deg,rgba(50,185,110,.65),rgba(24,128,74,.65))}
+.app-shell:not(.immersive-arena) .lobby .bid-buttons .primary{
+ background:linear-gradient(180deg,#f5e6c9,#e3cfa4);color:#182438;border:1px solid rgba(255,240,214,.55);
+ box-shadow:0 14px 30px -18px rgba(210,188,153,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.app-shell:not(.immersive-arena) .lobby .bid-buttons .primary:hover:not(:disabled){background:linear-gradient(180deg,#fff0d6,#ebd8ae)}
+.app-shell:not(.immersive-arena) .lobby .bid-buttons .primary:disabled{background:rgba(255,255,255,.05);color:#8f8ba3;border:1px solid rgba(255,255,255,.1);box-shadow:none}
+.app-shell:not(.immersive-arena) .lobby .bid-buttons button:disabled{cursor:not-allowed;opacity:.6}
+
+/* participants */
+.app-shell:not(.immersive-arena) .lobby .member{border-bottom:1px solid rgba(255,255,255,.08)}
+.lobby .member b{color:#fff;font-weight:600}
+.lobby .member .ready-text{color:#8fe6b4}
+.lobby .member .not-ready-text{color:#ff9fa7}
+.lobby .member .team-mark{filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+
+@media(prefers-reduced-motion:reduce){.lobby .franchise::after{display:none}}

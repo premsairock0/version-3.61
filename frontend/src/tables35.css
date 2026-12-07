@@ -1,0 +1,32 @@
+/* Three-person physical furniture sprites, independent live data labels and paddles.
+   Artwork has no baked numbers; balances always come from the server snapshot. */
+.arena-seat{width:22%;height:28%}
+.arena-seat .seat-scene{height:auto;flex:1 1 0;min-height:0;container-type:size;align-items:flex-end}
+.table-art{position:relative;width:100%;width:min(100%,calc(var(--art-aspect,1.65)*100cqh));aspect-ratio:var(--art-aspect,1.65);max-height:100%;container-type:inline-size;isolation:isolate}
+.team-table-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;filter:drop-shadow(0 4px 4px #37271870);pointer-events:none}
+.arena-seat .seat-desk{
+ position:absolute;top:60%;bottom:6%;left:15%;width:70%;height:auto;min-height:0;
+ border:0;background:transparent;border-radius:0;box-shadow:none;padding:0;display:flex;
+ flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ color:#fff9ed;text-shadow:0 1px 4px #211406b0;line-height:1.05;
+}
+.arena-seat .desk-name{font:700 clamp(12px,10cqw,30px)/1 Georgia,serif;letter-spacing:.035em}
+.arena-seat .seat-desk strong{font-size:clamp(10px,8.3cqw,23px);line-height:1.1;white-space:nowrap;font-weight:850}
+.arena-seat[data-team=CSK] .seat-desk{color:#191d22;text-shadow:0 1px 1px #fff6}
+.arena-seat[data-team=CSK] .seat-desk strong{text-shadow:none}
+.arena-seat .logo-paddle{left:79%;bottom:48%;z-index:3;transform:rotate(9deg);filter:drop-shadow(0 2px 2px #422c1770)}
+.arena-seat.right .logo-paddle{left:3%;transform:rotate(-9deg)}
+.arena-seat .logo-paddle>span{width:clamp(26px,24cqw,58px);border-width:2px}
+.arena-seat .logo-paddle i{height:clamp(12px,13cqw,32px);width:clamp(4px,3cqw,7px)}
+.arena-seat.won .seat-desk{outline:none;box-shadow:none}
+.arena-seat.won .team-table-art{filter:drop-shadow(0 0 6px #37aa70) drop-shadow(0 3px 5px #37271880)}
+.arena-seats[data-count="9"] .arena-seat .desk-name,.arena-seats[data-count="10"] .arena-seat .desk-name{font-size:clamp(10px,9.5cqw,20px)}
+.arena-seats[data-count="9"] .arena-seat .seat-desk strong,.arena-seats[data-count="10"] .arena-seat .seat-desk strong{font-size:clamp(8px,8cqw,17px)}
+.arena-seats[data-count="9"] .arena-seat,.arena-seats[data-count="10"] .arena-seat{height:13.5%;width:17%}
+@media(max-width:849px){
+ .arena-seat,.arena-seats[data-count] .arena-seat{height:clamp(96px,19vw,145px);width:100%}
+ .arena-seat .table-art{width:min(100%,calc(var(--art-aspect,1.65)*100cqh))}
+ .arena-seat .desk-name{font-size:clamp(11px,10cqw,23px)}
+ .arena-seat .seat-desk strong{font-size:clamp(9px,8.3cqw,17px)}
+ .arena-seat .logo-paddle>span{width:clamp(22px,24cqw,43px)}
+}

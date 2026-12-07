@@ -1,0 +1,83 @@
+/* Phase 3.3: the floor itself is the live interface, not a page of navigation. */
+.immersive-shell{position:relative;padding-top:12px}
+.immersive-arena{padding-top:6px}
+.immersive-shell .auction-tools{position:relative;margin-left:auto;display:flex;gap:7px;width:max-content;z-index:20;margin-bottom:8px}
+.immersive-arena .auction-tools{position:absolute;top:12px;right:26px;margin:0}
+.icon-control,.utility-menu summary{display:grid;place-items:center;width:34px;height:34px;padding:0;background:#24282d;color:#f1f2f3;border:1px solid #41474e;border-radius:8px;cursor:pointer;list-style:none;font-size:24px;line-height:1}
+.icon-control svg{width:19px;height:19px}
+.icon-control[aria-pressed=true]{background:#e4e8e4;color:#25372d;border-color:#c9d8cb}
+.utility-menu summary::-webkit-details-marker{display:none}
+.utility-menu{position:relative}
+.utility-panel{position:absolute;right:0;top:42px;width:200px;border:1px solid #41464d;padding:10px;background:#252930;border-radius:9px;box-shadow:0 8px 28px #0008;display:grid;gap:5px}
+.utility-panel small{font-size:10px;margin:3px 5px 7px}
+.utility-panel button{text-align:left;padding:8px;font-size:12px;background:none;border-color:transparent}
+.immersive-arena .floor-layout{grid-template-columns:minmax(0,1fr) minmax(175px,220px);gap:12px}
+.immersive-arena .floor-layout .arena{padding:4px 10px 10px;border-radius:10px;background:#1b1e22}
+.immersive-arena .floor-layout .side-stack{padding-top:48px}
+.immersive-arena .auctioneer-scene{margin:0;border:0;border-bottom:1px solid #3c4147;background:radial-gradient(ellipse at 50% 0%,#384048,#252a30 50%,#1a1d21 100%);border-radius:7px 7px 0 0}
+.immersive-arena .auctioneer-art{height:clamp(125px,21vh,204px)}
+.immersive-arena .auctioneer-label{background:transparent;border-top:0;padding:3px;font-size:11px}
+.immersive-arena .scene-caption{display:none}
+.lot-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;font-weight:700;color:#aeb4bb;padding:6px 3px 0;letter-spacing:.05em}
+.lot-strip .pill{padding:3px 7px;font-size:10px}
+.player-feature{position:relative;width:min(100%,720px);margin:0 auto;text-align:center;padding-top:0}
+.player-feature .portrait-arch{position:relative;margin:0 auto -6px;width:87px;height:92px;border-radius:48px 48px 8px 8px;border:2px solid #737c85;background:#29323a;overflow:hidden;z-index:1;box-shadow:none}
+.player-feature .portrait-arch img{height:100%;width:100%;object-fit:cover;object-position:center 30%}
+.player-feature .portrait-arch>span{font-size:6px}
+.player-feature .portrait-arch .credit{position:absolute;font-size:7px;bottom:1px;right:2px;background:#0009;color:white}
+.player-feature .timer{top:10px;right:7px;width:54px;height:54px;padding:3px;background:conic-gradient(#bfc5c8 var(--progress),#41464f 0)}
+.player-feature .timer.urgent{background:conic-gradient(#dd696b var(--progress),#41464f 0)}
+.player-ribbon{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.55fr;border:1px solid #59646e;border-radius:15px;overflow:hidden;align-items:stretch;background:#232a30}
+.player-ribbon.has-bid{grid-template-columns:1fr 1.55fr 1fr}
+.player-ribbon>div{display:flex;align-items:center;justify-content:center;flex-direction:column;min-width:0;padding:9px 6px}
+.player-ribbon>div+div{border-left:1px solid #68717a}
+.price-segment small,.name-segment small{font-size:9px;color:#c1c8cd;letter-spacing:.06em}
+.price-segment strong{font-size:20px;font-variant-numeric:tabular-nums;color:#f8f8f8;white-space:nowrap}
+.name-segment{background:#313a44}
+.name-segment h1{font-size:clamp(15px,2.2vw,25px);font-weight:700;line-height:1.08;margin:0 0 5px;color:#f6f6f4;overflow-wrap:anywhere}
+.player-ribbon .current{background:#e5e6e1;color:#222}
+.player-ribbon .current small,.player-ribbon .current strong{color:#22272c}
+.ribbon-leader{font-size:9px;font-weight:800;line-height:1;background:#373c43;border-radius:3px;padding:2px 5px;margin-top:2px}
+.immersive-arena .stats-row{max-width:720px;margin:5px auto 0}
+.immersive-arena .stats-row>div{padding:3px 2px}
+.immersive-arena .player-style{margin:3px 0 5px}
+.immersive-arena .franchise-floor{background:linear-gradient(180deg,#252a2d,#1d2226);border:none;border-top:1px solid #383d42;padding:4px 3px;margin:0}
+.immersive-arena .franchise-seat{background:none;border:none;padding:0 2px 3px;position:relative}
+.immersive-arena .franchise-seat.raised{background:none;border:none}
+.immersive-arena .table-visual{height:116px}
+.immersive-arena .table-top{width:min(94%,144px);height:49px;bottom:13px;border:0;border-radius:50%;background:linear-gradient(165deg,color-mix(in srgb,var(--table-color),white 14%),var(--table-color) 65%,color-mix(in srgb,var(--table-color),black 17%));box-shadow:0 6px 0 color-mix(in srgb,var(--table-color),black 42%),0 10px 15px #0008,inset 0 1px 0 #fff5;font-size:17px;font-weight:800;letter-spacing:.06em;color:white}
+.immersive-arena [data-team=CSK] .table-top{color:#242a34}
+.immersive-arena .table-info{min-height:42px;gap:3px}
+.immersive-arena .table-info strong{font-size:14px}
+.table-leading{font-size:8px;letter-spacing:.07em;color:#b8e3c7;font-weight:800}
+.immersive-arena .paddle{bottom:40px;left:55%;animation:paddleRaise .38s cubic-bezier(.17,.84,.25,1.14) both}
+.immersive-arena .paddle-face{background:linear-gradient(140deg,#fffdf6,#d8d9d2);border:2px solid #e7e4da;border-radius:50%;width:78px;height:70px;box-shadow:0 3px 7px #0007,inset 0 0 0 2px var(--table-color);padding:5px 4px;gap:1px}
+.immersive-arena .paddle-face .team-mark{background:transparent;border-radius:0;padding:0;width:34px;height:32px}
+.immersive-arena .paddle-face b{font-size:11px;color:#20252c}
+.immersive-arena .paddle-stick{width:9px;height:25px;background:linear-gradient(90deg,#9b8569,#c9b396,#9e896b);border:1px solid #98846e}
+.immersive-arena .bidding{margin:3px 0 0;padding:7px 10px}
+.immersive-arena .bid-buttons button{padding:10px}
+.franchise.chosen{background:color-mix(in srgb,var(--team) 32%,#202327);border:2px solid var(--team);outline:none;box-shadow:inset 4px 0 var(--team)}
+.franchise.chosen:hover:not(:disabled){background:color-mix(in srgb,var(--team) 40%,#202327)}
+.franchise .ready-indicator.available{color:#d3d7dc;background:#383d44}
+.franchise .ready-indicator.not-ready{color:#fff;background:#9a2733}
+.franchise .ready-indicator.ready{color:#eaffef;background:#177745}
+.ready-button.not-ready{background:#b51e30;border-color:#d73d4c;color:#fff;font-weight:750}
+.ready-button.not-ready:hover:not(:disabled){background:#d12639}
+.ready-button.ready{background:#147d45;border-color:#22a05a;color:#fff;font-weight:750}
+.ready-button.ready:hover:not(:disabled){background:#199855}
+@media(max-width:760px){.immersive-arena .floor-layout{grid-template-columns:1fr}.immersive-arena .auction-tools{right:19px;top:13px}.immersive-arena .floor-layout .side-stack{padding-top:0}.immersive-arena .auctioneer-art{height:133px}.player-feature .portrait-arch{width:75px;height:80px}.player-feature .timer{width:45px;height:45px;right:0}.player-ribbon>div{padding:7px 3px}.price-segment strong{font-size:15px}.price-segment small,.name-segment small{font-size:7px;letter-spacing:0}.name-segment h1{font-size:15px}.immersive-arena .table-visual{height:96px}.immersive-arena .table-top{height:35px;font-size:13px}.immersive-arena .paddle{bottom:32px}.immersive-arena .paddle-face{width:58px;height:54px;padding:4px}.immersive-arena .paddle-face .team-mark{width:25px;height:23px}.immersive-arena .paddle-face b{font-size:9px}.immersive-arena .paddle-stick{height:19px;width:6px}.immersive-arena .table-info strong{font-size:11px}.immersive-arena .table-info small{font-size:8px;white-space:normal}}
+@media(min-width:761px) and (max-height:850px){.immersive-arena .auctioneer-art{height:125px}.player-feature .portrait-arch{width:71px;height:76px}.player-ribbon>div{padding:6px 4px}.immersive-arena .table-visual{height:104px}.immersive-arena .table-top{height:43px}.immersive-arena .paddle-face{width:69px;height:60px}.immersive-arena .paddle-face .team-mark{width:29px;height:28px}.immersive-arena .paddle-stick{height:20px}.immersive-arena .table-info{min-height:36px}.immersive-arena .bid-buttons button{padding:8px}}
+.utility-panel a{font-size:12px;padding:8px;text-decoration:none;color:#e3e6e8;border-radius:5px}
+.utility-panel a:hover{background:#363a41}
+.player-feature .portrait-arch .credit{bottom:auto;top:4px;right:3px;border-radius:4px;padding:2px;z-index:2}
+.player-feature .portrait-arch>span{bottom:8px}
+.immersive-arena .table-visual{isolation:isolate}
+@media(prefers-reduced-motion:reduce){.immersive-arena .paddle{animation:none}}
+.immersive-arena .table-top span:not(.team-mark){display:inline}
+/* Reserve the full paddle height so its logo is never clipped by the floor. */
+.immersive-arena .table-visual{height:140px}
+.immersive-arena .paddle{bottom:39px}
+.player-feature .portrait-arch .credit{left:auto;right:3px;top:4px;bottom:auto;font-size:7px;letter-spacing:0}
+@media(min-width:761px) and (max-height:850px){.immersive-arena .table-visual{height:121px}.immersive-arena .paddle{bottom:35px}}
+@media(max-width:760px){.immersive-arena .table-visual{height:112px}.immersive-arena .paddle{bottom:31px}}

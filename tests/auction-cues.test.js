@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {auctionCue,createCueTracker,auctionCallLabel,spokenMoney} from '../frontend/src/auctionCues.js';
+const lot=(x={})=>({code:'ROOM01',round:1,phase:'live',amount:0,leader:null,player:{full_name:'Daryl Mitchell',reserve_price_lakh:200},...x});
+test('one introduction, follow-up at ten, going once at six and going twice at three',()=>{
+ const t=createCueTracker(),s=lot();
+ assert.equal(auctionCue(t,s,15).text,'Next player, Daryl Mitchell. 2 crore. Anyone up?');
+ for(const n of [15,14,13,12,11])assert.equal(auctionCue(t,s,n),null);
+ assert.equal(auctionCue(t,s,10).text,'Anyone up? Any opening bid?');
+ for(const n of [10,9,8,7])assert.equal(auctionCue(t,s,n),null);
+ assert.equal(auctionCue(t,s,6).text,'Going once.');
+ for(const n of [6,5,4])assert.equal(auctionCue(t,s,n),null);
+ assert.equal(auctionCue(t,s,3).text,'Going twice.');
+ for(const n of [3,2,1,0])assert.equal(auctionCue(t,s,n),null);
+ assert.equal(auctionCue(t,lot({phase:'result'}),6).text,'Daryl Mitchell goes unsold.');
+ assert.equal(auctionCue(t,lot({phase:'result'}),5),null);
+ assert.match(auctionCue(t,lot({round:2}),15).text,/Next player/);
+});
+test('accepted bids restart conversational prompts; pause/resume do not duplicate them',()=>{
+ const t=createCueTracker(),s=lot();
+ auctionCue(t,s,15);auctionCue(t,s,6);
+ const b=lot({amount:525,leader:'SRH'});
+ assert.equal(auctionCue(t,b,15).text,'Daryl Mitchell. 5 crore 25 lakh with SRH. Anyone up?');
+ assert.equal(auctionCue(t,b,10).text,'Any advance? Anyone else?');
+ assert.equal(auctionCue(t,b,6).text,'Going once.');
+ assert.equal(auctionCue(t,{...b,phase:'paused'},5),null);
+ assert.equal(auctionCue(t,b,5),null);
+ assert.equal(auctionCue(t,b,3).text,'Going twice.');
+ const c=lot({amount:1000,leader:'MI'});
+ assert.equal(auctionCue(t,c,15).text,'Daryl Mitchell. 10 crore with MI. Anyone up?');
+ assert.equal(auctionCue(t,{...c,phase:'result'},6).kind,'sold');
+ assert.equal(auctionCue(t,{...c,phase:'result'},5),null);
+});
+test('fast outbid replaces earlier sequence and new bid has its own follow-up',()=>{
+ const t=createCueTracker();
+ const a=lot({amount:200,leader:'SRH'}),b=lot({amount:220,leader:'RCB'});
+ assert.match(auctionCue(t,a,15).text,/2 crore with SRH/);
+ assert.match(auctionCue(t,b,15).text,/2 crore 20 lakh with RCB/);
+ assert.equal(auctionCue(t,b,14),null);
+ assert.match(auctionCue(t,b,10).text,/Any advance/);
+ assert.equal(auctionCue(t,b,9),null);
+});
+test('late joins skip stale prompts and precise call times are preserved',()=>{
+ const t=createCueTracker(),s=lot();
+ assert.equal(auctionCue(t,s,3).text,'Going twice.');
+ assert.equal(auctionCue(t,s,2),null);
+ assert.equal(auctionCue(t,s,6),null);
+ const late=createCueTracker(),b=lot({amount:200,leader:'SRH'});
+ assert.equal(auctionCue(late,b,9).text,'SRH at 2 crore. Any advance?');
+ assert.equal(auctionCue(late,b,12),null);
+ assert.equal(auctionCue(createCueTracker(),b,8),null);
+ assert.equal(auctionCallLabel(s,6),'Going once…');
+ assert.equal(auctionCallLabel(s,3),'Going twice…');
+ assert.equal(spokenMoney(1050),'10 crore 50 lakh');
+ assert.equal(spokenMoney(25),'25 lakh');
+});

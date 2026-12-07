@@ -1,0 +1,164 @@
+/* Welcome screen — dark edition (#120F17).
+   Poppins (already bundled in /public/fonts and loaded in entryModern.css) matches the rest of the app. */
+
+.welcome-shell{background:#120F17!important;color:#F3EFF8}
+.welcome-shell:before{display:none!important}
+.welcome-shell>.topbar,.welcome-shell>footer{display:none!important}
+
+/* the welcome screen fits exactly in the window – no page scrolling */
+body:has(.wp){overflow:hidden;background:#120F17}
+
+.wp{
+  --bg:#120F17;--ink:#F3EFF8;--muted:#ADA6BA;--soft:#7F788D;--line:rgba(255,255,255,.12);--gold:#d2bc99;
+  --font:'Poppins','SF Pro Display',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --ph:clamp(110px,min(54vh,32vw),600px); /* height of the centre player */
+  position:relative;flex:1;height:100svh;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--bg);color:var(--ink);font-family:var(--font);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+
+/* header: small wordmark left, edition right, one fine line */
+.wp-header{flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(13px,2.1vh,20px) clamp(22px,3vw,90px);border-bottom:1px solid rgba(255,255,255,.08);animation:wp-fade .8s ease var(--t) both}
+.wp-brand{display:inline-flex;align-items:center;gap:11px}
+.wp-brand i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.wp-brand b{font-weight:600;font-size:clamp(12px,.95vw,14px);line-height:1;letter-spacing:.2em;text-transform:uppercase}
+.wp-edition{font-weight:500;font-size:11px;line-height:1;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+
+/* hero */
+.wp-hero{position:relative;z-index:2;flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(14px,4.4vh,52px) 20px 0;width:100%}
+.wp-title{margin:0;display:flex;flex-direction:column;align-items:center}
+.wp-eyebrow{display:inline-flex;align-items:center;gap:16px;font-weight:500;font-size:clamp(11px,.95vw,14px);letter-spacing:.38em;text-transform:uppercase;color:var(--gold);line-height:1;
+  animation:wp-fade .8s ease calc(var(--t) + .05s) both}
+.wp-eyebrow:before,.wp-eyebrow:after{content:"";width:clamp(22px,3vw,44px);height:1px;background:linear-gradient(90deg,transparent,rgba(210,188,153,.7))}
+.wp-eyebrow:after{transform:scaleX(-1)}
+.wp-headline{display:flex;flex-wrap:wrap;justify-content:center;column-gap:.28em;margin-top:clamp(10px,1.8vh,20px);
+  font-size:clamp(38px,min(7vw,12vh),124px);font-weight:600;line-height:1;letter-spacing:-.035em;text-transform:uppercase}
+.wp-mask{display:inline-block;overflow:hidden;padding:.08em .05em .12em;margin:-.08em -.05em -.12em}
+.wp-mask>span{display:inline-block;animation:wp-rise 1s cubic-bezier(.2,.8,.2,1) calc(var(--t) + var(--d)) both;
+  background:linear-gradient(180deg,#ffffff 8%,#d9d2e6 62%,#a69fb6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.wp-sub{margin:clamp(12px,2.2vh,22px) 0 0;font-weight:400;font-size:clamp(14px,1.2vw,17px);letter-spacing:.04em;color:var(--muted);animation:wp-fade .8s ease calc(var(--t) + .55s) both}
+.wp-actions{display:flex;justify-content:center;gap:14px;margin-top:clamp(18px,3.4vh,34px);animation:wp-fade .8s ease calc(var(--t) + .7s) both}
+
+/* buttons: gold-cream primary, frosted outline secondary.
+   Doubled class + :not(:disabled) beat the global button rules in style.css */
+.wp-btn.wp-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  width:auto;min-width:182px;margin:0;padding:16px 28px;border:1px solid transparent;border-radius:14px;
+  font-family:var(--font);font-weight:600;font-size:13px;line-height:1;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;clip-path:none;
+  transition:background .3s ease,border-color .3s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;
+}
+.wp-btn.wp-btn--solid{background:linear-gradient(180deg,#f5e6c9,#e3cfa4);color:#1a1420;border-color:rgba(255,240,214,.5);
+  box-shadow:0 14px 30px -16px rgba(210,188,153,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.wp-btn.wp-btn--solid:hover:not(:disabled),.wp-btn.wp-btn--solid:focus-visible{background:linear-gradient(180deg,#fff0d6,#ebd8ae);transform:translateY(-2px);
+  box-shadow:0 20px 34px -16px rgba(210,188,153,.65),inset 0 1px 0 rgba(255,255,255,.6)}
+.wp-btn.wp-btn--line{background:rgba(255,255,255,.04);color:var(--ink);border-color:rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wp-btn.wp-btn--line:hover:not(:disabled),.wp-btn.wp-btn--line:focus-visible{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.4);transform:translateY(-2px)}
+.wp-btn.wp-btn:focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:3px}
+.wp-btn.wp-btn:active:not(:disabled){transform:scale(.98)}
+.wp-arrow{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.wp-btn:hover .wp-arrow{transform:translateX(5px)}
+
+/* players: grouped tightly, centre player in front, big year behind them */
+.wp-players{position:relative;z-index:1;flex:1 1 0;min-height:0;display:flex;align-items:flex-end;justify-content:center;overflow-x:clip;padding-top:12px}
+/* a very soft pool of light behind the group so the cut-outs sit on the dark background */
+.wp-players:before{content:"";position:absolute;left:50%;bottom:0;width:min(1100px,86vw);height:78%;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(50% 60% at 50% 100%,rgba(122,98,170,.20),transparent 72%)}
+.wp-year{position:absolute;z-index:0;left:0;right:0;text-align:center;bottom:-3%;white-space:nowrap;pointer-events:none;user-select:none;
+  font-size:calc(var(--ph) * 1.02);font-weight:600;letter-spacing:-.04em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);
+  translate:calc(var(--mx,0) * -22px) calc(var(--my,0) * -10px);
+  animation:wp-fade 1.2s ease calc(var(--t) + .2s) both}
+.wp-players img{
+  display:block;flex:none;max-width:none;position:relative;
+  height:calc(var(--ph) * var(--s));width:auto;
+  object-fit:contain;object-position:bottom;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.45));
+  translate:calc(var(--mx,0) * 7px) 0;
+  animation:wp-pop 1s cubic-bezier(.2,.8,.2,1) calc(var(--t) + .35s + var(--pd)) both;
+}
+.wp-players img+img{margin-left:calc(var(--ph) * var(--pull) * -1)}
+
+/* the player on the block simply steps forward (grows slightly) */
+.wp-players img{transform-origin:50% 100%;transition:scale .9s cubic-bezier(.2,.8,.2,1)}
+.wp-players img.on{scale:1.04}
+/* when a lot sells, the big 2027 takes on the winning franchise colour */
+.wp-year{transition:-webkit-text-stroke-color .8s ease,color .8s ease}
+.wp.is-sold .wp-year{-webkit-text-stroke-color:color-mix(in srgb,var(--win) 55%,transparent);color:color-mix(in srgb,var(--win) 8%,transparent)}
+
+/* side tickers: pure typography, no boxes (wide screens only). Both start on the same line. */
+.wp-side{position:absolute;inset:0;z-index:0;pointer-events:none;display:none}
+@media (min-width:1280px){.wp-side{display:block}}
+
+.tk{position:absolute;top:clamp(104px,21vh,240px);font-variant-numeric:tabular-nums;
+  translate:calc(var(--mx,0) * 12px) calc(var(--my,0) * 7px);
+  animation:wp-sbin 1s cubic-bezier(.2,.8,.2,1) calc(var(--t) + .9s) both}
+.tk--l{left:clamp(22px,3vw,90px);width:clamp(236px,17vw,320px)}
+.tk--r{right:clamp(22px,3vw,90px);width:clamp(210px,14.5vw,260px);animation-delay:calc(var(--t) + 1.05s)}
+.tk-label{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line);
+  font-weight:500;font-size:10.5px;line-height:1;text-transform:uppercase;letter-spacing:.18em;color:var(--soft)}
+.tk-live{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.tk-live i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:wp-pulse 1.6s ease-in-out infinite}
+
+/* left */
+.tk-name{display:block;margin-top:22px;font-weight:600;font-size:clamp(17px,1.45vw,23px);line-height:1.1;letter-spacing:.04em;text-transform:uppercase;animation:wp-tick .5s cubic-bezier(.2,.8,.2,1) both}
+.tk-price{white-space:nowrap;margin:12px 0 18px;font-weight:600;font-size:clamp(42px,3.9vw,72px);line-height:1;letter-spacing:-.035em}
+.tk-price span{font-size:.5em;margin-right:4px;vertical-align:.5em;font-weight:500;color:var(--muted)}
+.tk-price em{font-style:normal;font-size:.3em;font-weight:500;letter-spacing:.06em;margin-left:9px;color:var(--soft)}
+.tk-call{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:500;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.16em;color:var(--muted);animation:wp-tick .35s ease both}
+.tk-call--once,.tk-call--twice{color:#d8b37a}
+.tk-call--sold{color:var(--ink)}
+.tk-call i{width:9px;height:9px;border-radius:2px;background:var(--tc);animation:wp-wipe .5s cubic-bezier(.7,0,.2,1) both;transform-origin:left}
+
+/* right */
+.tk--r{text-align:right}
+.tk-pad-win{display:none} /* the small paddle above the ladder is removed */
+.tk-rows{list-style:none;margin:18px 0 0;padding:0;min-height:150px}
+.tk-rows li{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-bottom:10px;font-weight:600;letter-spacing:-.03em;line-height:1;animation:wp-slide .5s cubic-bezier(.2,.8,.2,1) both}
+.tk-rows li i{width:8px;height:8px;border-radius:2px;background:var(--tc);flex:none}
+.tk-rows li b{font-weight:500;font-size:11.5px;letter-spacing:.14em;color:var(--soft);text-transform:uppercase}
+.tk-rows li .amt{min-width:3.9ch;text-align:right}
+.tk-rows li.r0{font-size:clamp(30px,2.7vw,46px);color:var(--ink)}
+.tk-rows li.r1{font-size:clamp(21px,1.85vw,30px);color:rgba(243,239,248,.45)}
+.tk-rows li.r2{font-size:clamp(16px,1.45vw,22px);color:rgba(243,239,248,.22)}
+.tk-rows li.r1 b,.tk-rows li.r2 b{color:inherit}
+.tk-tag{font-style:normal;font-size:10px;font-weight:600;line-height:1;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:var(--gold);color:#1a1420;margin-right:auto}
+
+@keyframes wp-wipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes wp-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes wp-tick{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wp-slide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes wp-sbin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* bottom text loop: a darker base the players stand on, soft ivory type, gold sparkles, faded edges */
+.wp-bar{position:relative;z-index:10;flex:none;overflow:hidden;background:#0C0910;height:clamp(46px,5.6vh,58px);display:flex;align-items:center;
+  border-top:1px solid rgba(255,255,255,.09);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.wp-track{display:flex;width:max-content;will-change:transform;backface-visibility:hidden;animation:wp-scroll var(--wp-speed,40s) linear infinite}
+.wp-bar:hover .wp-track{animation-play-state:paused}
+.wp-group{display:flex;flex:none}
+.wp-item{display:inline-flex;align-items:center;flex:none;white-space:nowrap;color:#D6CFE2;font-family:var(--font);font-weight:500;font-size:clamp(11px,.95vw,14px);letter-spacing:.3em;text-transform:uppercase;
+  font-kerning:none;font-feature-settings:'kern' 0,'liga' 0,'calt' 0}
+.wp-star{flex:none;width:.95em;height:.95em;margin:0 clamp(26px,3.2vw,52px);color:var(--gold);opacity:.9}
+@keyframes wp-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* entrance animations */
+@keyframes wp-rise{from{transform:translateY(112%)}to{transform:none}}
+@keyframes wp-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wp-pop{from{opacity:0;transform:translateY(7%)}to{opacity:1;transform:none}}
+
+/* phones */
+@media (max-width:560px){
+  .wp{--ph:clamp(120px,min(48vh,74vw),460px)}
+  .wp-actions{width:100%;max-width:360px;gap:10px}
+  .wp-btn.wp-btn{flex:1;min-width:0;padding-left:0;padding-right:0}
+  .wp-eyebrow{letter-spacing:.28em}
+}
+/* very short windows (e.g. phone landscape): allow scrolling instead of squashing */
+@media (max-height:520px){
+  body:has(.wp){overflow:auto}
+  .wp{height:auto;min-height:100svh;--ph:clamp(120px,40vw,300px)}
+  .wp-players{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.wp-track{animation:none}.wp *{animation:none!important}}

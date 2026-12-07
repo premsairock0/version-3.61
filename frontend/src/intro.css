@@ -1,0 +1,65 @@
+@property --hole{syntax:'<length>';inherits:false;initial-value:0px}
+
+/*
+  Timeline
+  0.0s – 0.9s   lead paddle rises into place
+  1.0s – 2.7s   the other nine fan out from behind it (peacock opening)
+  2.7s – 2.9s   short hold on the finished circle
+  2.9s – 3.9s   circle opens from the centre and reveals the page
+*/
+.intro{
+  --h:30vmin;      /* paddle length */
+  --gap:7vmin;     /* empty space in the centre of the circle */
+  position:fixed;inset:0;z-index:99999;background:#120F17;overflow:hidden;cursor:pointer;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px));
+          mask-image:radial-gradient(circle at 50% 50%,transparent var(--hole),#000 calc(var(--hole) + 1px));
+  animation:intro-open 1s cubic-bezier(.65,0,.35,1) 2.9s forwards,
+            intro-fade .2s linear 3.9s forwards;
+}
+
+/* lead paddle (and the hidden stack behind it) rises from below the screen */
+.intro-rise{
+  position:absolute;left:50%;top:50%;width:0;height:0;
+  animation:intro-rise .9s cubic-bezier(.22,1,.36,1) both;
+}
+
+/* whole circle drifts outward and fades while the page opens */
+.intro-ring{
+  position:absolute;inset:0;
+  animation:intro-exit .9s cubic-bezier(.65,0,.35,1) 2.9s forwards;
+}
+
+.intro-spoke{
+  position:absolute;inset:0;
+  transform-origin:0 0;
+  opacity:0;
+  animation:
+    intro-fan 1.3s cubic-bezier(.45,.05,.2,1) calc(1s + var(--o) * .08s) both,
+    intro-show .01s linear calc(1s + var(--o) * .08s) forwards;
+}
+.intro-spoke.is-lead{opacity:1;animation:none;transform:rotate(0deg)}
+
+.intro-paddle{
+  position:absolute;left:0;bottom:0;height:var(--h);width:auto;
+  transform:translate(-50%,calc(-1 * var(--gap)));
+  user-select:none;-webkit-user-drag:none;pointer-events:none;
+}
+
+@keyframes intro-rise{
+  from{transform:translateY(120vh)}
+  to{transform:translateY(0)}
+}
+@keyframes intro-fan{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(var(--a))}
+}
+@keyframes intro-show{to{opacity:1}}
+@keyframes intro-exit{
+  to{transform:scale(1.35);opacity:0}
+}
+@keyframes intro-open{to{--hole:150vmax}}
+@keyframes intro-fade{to{opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .intro{display:none}
+}
